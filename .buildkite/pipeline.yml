@@ -1,0 +1,10 @@
+steps:
+  - command: |
+      echo "==========================="
+      echo "PR Number: $BUILDKITE_PULL_REQUEST"
+      echo "PR Repo: $BUILDKITE_PULL_REQUEST_REPO"
+      echo "Base Branch: $BUILDKITE_PULL_REQUEST_BASE_BRANCH"
+      echo "==========================="
+      echo "👆 Check the Buildkite UI header above."
+      echo "The PR link points to Repo B, NOT Repo A!"
+    label: "🔍 Print PR info"
