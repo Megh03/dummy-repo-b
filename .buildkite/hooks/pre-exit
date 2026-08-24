@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+
+echo "Cleaning up Terraform artifacts"
+
+if [ -d "${BUILDKITE_BUILD_CHECKOUT_PATH}" ]; then
+  find "${BUILDKITE_BUILD_CHECKOUT_PATH}" -type d -name ".terraform" -exec rm -rf {} + || {
+    echo "Warning, could not fully clean .terraform directories"
+  }
+fi
+
+echo "Cleanup complete"
+exit 0
